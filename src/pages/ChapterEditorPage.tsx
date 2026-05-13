@@ -4,6 +4,7 @@ import { ProjectGate } from '../components/ProjectGate';
 import { useProject } from '../hooks/useProject';
 import { publishChapterWorkflow, saveNormalizedProject, unpublishChapterWorkflow } from '../lib/community';
 import { findChapter } from '../lib/projectData';
+import { parseRichTextValue } from '../lib/richText';
 import { cardStyle } from '../lib/ui';
 import { useAuth } from '../state/AuthContext';
 import { C } from '../styles/tokens';
@@ -246,8 +247,11 @@ export function ChapterEditorPage() {
 
   useEffect(() => {
     if (!chapter || !editorRef.current) return;
-    const html = chapter.body || chapter.content || '';
-    editorRef.current.innerHTML = html;
+    // Extract clean inner HTML from the Electron data-editor-root wrapper so the
+    // contentEditable div never has a nested wrapper as its direct child.
+    const raw = chapter.body || chapter.content || '';
+    const parsed = parseRichTextValue(raw);
+    editorRef.current.innerHTML = parsed.html || '';
     setTitle(chapter.title ?? '');
     setWordCount(countWords(editorRef.current.innerText));
     setDirty(false);
@@ -263,7 +267,11 @@ export function ChapterEditorPage() {
       const body = getBody();
       const updatedChapter = { ...chapter, title, body, content: body };
       await saveNormalizedProject(
-        { ...project, chapters: project.chapters.map((c) => (c.id === chapter.id ? updatedChapter : c)) },
+        {
+          ...project,
+          lastEditedChapterId: chapter.id,
+          chapters: project.chapters.map((c) => (c.id === chapter.id ? updatedChapter : c)),
+        },
         session.user.id,
       );
       await reload();

@@ -42,5 +42,16 @@ export function useProjects() {
     void reload();
   }, [reload]);
 
+  // Re-fetch when the user returns to the tab (e.g. after editing on desktop)
+  useEffect(() => {
+    const handleVisibility = () => {
+      if (document.visibilityState === 'visible') {
+        void reload();
+      }
+    };
+    document.addEventListener('visibilitychange', handleVisibility);
+    return () => document.removeEventListener('visibilitychange', handleVisibility);
+  }, [reload]);
+
   return { projects, loading, error, reload };
 }
