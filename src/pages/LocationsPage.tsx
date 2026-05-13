@@ -3,7 +3,7 @@ import { useParams } from 'react-router-dom';
 import { ProjectGate } from '../components/ProjectGate';
 import { useProject } from '../hooks/useProject';
 import { saveNormalizedProject } from '../lib/community';
-import { excerptText } from '../lib/richText';
+import { excerptText, richTextToPlainText } from '../lib/richText';
 import { C } from '../styles/tokens';
 import { useAuth } from '../state/AuthContext';
 import { LocationItem } from '../types/bookBuddy';
@@ -54,7 +54,7 @@ export function LocationsPage() {
     setForm({
       id: location.id,
       name: location.name ?? '',
-      description: location.description ?? '',
+      description: richTextToPlainText(location.description ?? ''),
       associatedChapters: location.associatedChapters ?? [],
     });
     setOpen(true);

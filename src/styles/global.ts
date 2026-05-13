@@ -30,6 +30,12 @@ export function injectGlobalStyles() {
 
     * {
       box-sizing: border-box;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
     }
 
     html, body, #root {
@@ -44,6 +50,8 @@ export function injectGlobalStyles() {
         radial-gradient(circle at top right, rgba(79, 242, 201, 0.2), transparent 28%),
         linear-gradient(180deg, ${C.cream} 0%, ${C.soft} 100%);
       color: ${C.ink};
+      overscroll-behavior: none;
+      padding-bottom: env(safe-area-inset-bottom);
     }
 
     a {
@@ -57,6 +65,11 @@ export function injectGlobalStyles() {
 
     button {
       cursor: pointer;
+    }
+
+    :focus-visible {
+      outline: 2px solid ${C.coral};
+      outline-offset: 2px;
     }
   `;
 

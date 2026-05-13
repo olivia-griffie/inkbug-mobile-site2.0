@@ -3,7 +3,7 @@ import { useParams } from 'react-router-dom';
 import { ProjectGate } from '../components/ProjectGate';
 import { useProject } from '../hooks/useProject';
 import { saveNormalizedProject } from '../lib/community';
-import { excerptText } from '../lib/richText';
+import { excerptText, richTextToPlainText } from '../lib/richText';
 import { C } from '../styles/tokens';
 import { useAuth } from '../state/AuthContext';
 import { Character } from '../types/bookBuddy';
@@ -91,6 +91,11 @@ export function CharactersPage() {
     setForm({
       ...blankCharacter(),
       ...character,
+      appearance: richTextToPlainText(character.appearance ?? ''),
+      background: richTextToPlainText(character.background ?? ''),
+      secrets: richTextToPlainText(character.secrets ?? ''),
+      desires: richTextToPlainText(character.desires ?? ''),
+      other: richTextToPlainText(character.other ?? ''),
       typeTags: resolveTypeTags(character),
     });
     setOpen(true);

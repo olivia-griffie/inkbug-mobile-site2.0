@@ -3,7 +3,7 @@ import { useParams } from 'react-router-dom';
 import { ProjectGate } from '../components/ProjectGate';
 import { useProject } from '../hooks/useProject';
 import { saveNormalizedProject } from '../lib/community';
-import { excerptText } from '../lib/richText';
+import { excerptText, richTextToPlainText } from '../lib/richText';
 import { C } from '../styles/tokens';
 import { useAuth } from '../state/AuthContext';
 import { Scene } from '../types/bookBuddy';
@@ -66,7 +66,7 @@ export function ScenesPage() {
     setForm({
       id: scene.id,
       title: scene.title ?? '',
-      summary: scene.summary ?? '',
+      summary: richTextToPlainText(scene.summary ?? ''),
       charactersInvolved: scene.charactersInvolved ?? [],
       location: scene.location ?? '',
       status: scene.status ?? 'Draft',

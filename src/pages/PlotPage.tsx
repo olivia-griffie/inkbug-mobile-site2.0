@@ -3,7 +3,7 @@ import { useParams } from 'react-router-dom';
 import { ProjectGate } from '../components/ProjectGate';
 import { useProject } from '../hooks/useProject';
 import { saveNormalizedProject } from '../lib/community';
-import { excerptText } from '../lib/richText';
+import { excerptText, richTextToPlainText } from '../lib/richText';
 import { C } from '../styles/tokens';
 import { useAuth } from '../state/AuthContext';
 import { PlotSection } from '../types/bookBuddy';
@@ -67,10 +67,10 @@ export function PlotPage() {
   // Sync workbook fields when project loads
   useEffect(() => {
     if (project) {
-      setOutline(project.plotWorkbook?.outline ?? '');
-      setPremise(project.plotWorkbook?.premise ?? '');
-      setStakes(project.plotWorkbook?.stakes ?? '');
-      setNotes(project.plotWorkbook?.notes ?? '');
+      setOutline(richTextToPlainText(project.plotWorkbook?.outline ?? ''));
+      setPremise(richTextToPlainText(project.plotWorkbook?.premise ?? ''));
+      setStakes(richTextToPlainText(project.plotWorkbook?.stakes ?? ''));
+      setNotes(richTextToPlainText(project.plotWorkbook?.notes ?? ''));
       setTagInput((project.tags ?? []).join(', '));
     }
   }, [project?.id]);
